@@ -58,8 +58,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .face{display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;transform:translateZ(0)}
 .face img,.refl{width:100%;object-fit:cover;display:block;background:#3a0812}
 .face img{height:100%}
-.face::before{content:"";position:absolute;inset:0;z-index:1;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,220,205,.28);background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(0deg,rgba(20,0,6,.35),transparent 30%);pointer-events:none}
-.sh{position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 47%,rgba(255,255,255,.06) 53%,transparent 62%);will-change:transform;pointer-events:none}
+.face::before{content:"";position:absolute;inset:0;z-index:1;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,226,200,.4),inset 0 1px 0 rgba(255,255,255,.55);pointer-events:none}
+.glow{position:absolute;left:-6%;right:-6%;top:6%;height:96%;border-radius:40px;background:radial-gradient(closest-side,rgba(255,40,70,.55),rgba(224,20,47,.18) 60%,transparent);opacity:0;will-change:opacity;pointer-events:none;transform:translateZ(-1px)}
 .dim{position:absolute;inset:0;z-index:3;background:#14020a;opacity:0;will-change:opacity;pointer-events:none}
 .refl{aspect-ratio:3/4;border-radius:20px;margin-top:8px;transform:scaleY(-1);opacity:.32;-webkit-mask-image:linear-gradient(to top,#000,transparent 40%);mask-image:linear-gradient(to top,#000,transparent 40%);pointer-events:none}
 .cap{min-height:66px;padding:0 24px;transition:opacity .35s,transform .35s}
@@ -67,10 +67,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .cap h2{font:600 26px/1.15 "Cormorant Garamond",serif;margin:0}
 .cap p{margin:2px auto 0;color:var(--mute);font-size:15px;max-width:34ch}
 .nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font-size:18px}
+.nav button{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff6b79,#d3122c 50%,#6e0414);box-shadow:0 10px 22px -6px rgba(224,20,47,.6),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(60,0,10,.45);font-size:18px;color:#fff;transition:transform .15s}
+.nav button:active{transform:scale(.92)}
 .dots{display:flex;gap:6px}
 .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,214,196,.3);transition:width .3s,background .3s}
-.dots i.on{width:18px;background:var(--gold)}
+.dots i.on{width:18px;background:linear-gradient(90deg,#f6dcae,#fff8ec,#d9a868);box-shadow:0 0 10px rgba(242,207,155,.6)}
 
 /* letter */
 .band{padding:clamp(48px,8vw,96px) 20px;position:relative}
@@ -209,14 +210,14 @@ $('#open').addEventListener('click',e=>{burst(...mid(e.currentTarget),90);$('#ga
 
 /* cover-flow */
 const flow=$('#flow'),cap=$('#cap'),dots=$('#dots');
-flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><span class="face"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>3?'loading="lazy"':''}><i class="sh"></i><i class="dim"></i></span><img class="refl" src="photos/${p[0]}.jpg" alt="" decoding="async" ${i>3?'loading="lazy"':''}></button></div>`).join('');
+flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><span class="glow"></span><span class="face"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>3?'loading="lazy"':''}><i class="dim"></i></span><img class="refl" src="photos/${p[0]}.jpg" alt="" decoding="async" ${i>3?'loading="lazy"':''}></button></div>`).join('');
 dots.innerHTML=P.map(()=>'<i></i>').join('');
-const cards=[...flow.querySelectorAll('.c')],els=cards.map(c=>({ph:c.querySelector('.ph'),sh:c.querySelector('.sh'),dim:c.querySelector('.dim'),z:0}));let cur=-1,raf=0,ctr=[],cw=1,half=0;
+const cards=[...flow.querySelectorAll('.c')],els=cards.map(c=>({ph:c.querySelector('.ph'),glow:c.querySelector('.glow'),dim:c.querySelector('.dim'),z:0}));let cur=-1,raf=0,ctr=[],cw=1,half=0;
 function measure(){cw=cards[0].offsetWidth*.88;half=flow.clientWidth/2;ctr=cards.map(c=>c.offsetLeft+c.offsetWidth/2)}
 function layout(){raf=0;const mid=flow.scrollLeft+half;let best=0,bd=1e9;
  for(let i=0;i<cards.length;i++){const d=Math.max(-2,Math.min(2,(ctr[i]-mid)/cw)),a=Math.abs(d),e=els[i];
   e.ph.style.transform=`perspective(900px) translate3d(0,0,${(-a*90).toFixed(1)}px) rotateY(${(-d*34).toFixed(2)}deg) scale(${(1-a*.06).toFixed(4)})`;
-  e.sh.style.transform=`translate3d(${(-d*38).toFixed(2)}%,0,0)`;e.dim.style.opacity=(Math.min(a,1)*.55).toFixed(3);
+  e.glow.style.opacity=Math.max(0,1-a*1.4).toFixed(3);e.dim.style.opacity=(Math.min(a,1)*.55).toFixed(3);
   const z=20-Math.round(a*5);if(z!==e.z){e.z=z;cards[i].style.zIndex=z}if(a<bd){bd=a;best=i}}
  if(best!==cur)setCur(best)}
 function setCur(i){const first=cur<0;cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));const go=()=>{cap.querySelector('h2').textContent=P[i][1];cap.querySelector('p').textContent=P[i][2];cap.classList.remove('out')};if(first||rm)go();else{cap.classList.add('out');clearTimeout(setCur.t);setCur.t=setTimeout(go,200)}}
