@@ -13,7 +13,7 @@
    IDEA: a jewellery box of glossy red lacquer: open the heart, find your photos under glass.
    PICTURE: a 3D cover-flow of their photos with mirror reflections and a light sheen that moves as you swipe.
    COLOUR and TYPE: deep crimson night, lacquer red, champagne gold gloss; Cormorant + Pinyon Script + Jost.
-   LAYOUT: three compact screens: photos, letter, hold-my-heart finale. */
+   LAYOUT: three compact screens: photos, letter, hold-my-heart finale over their sky-lantern video. */
 :root{color-scheme:dark;--ink:#fbf1ea;--mute:#e0bdb6;--red:#e0142f;--gold:#f2cf9b;--line:rgba(255,214,196,.22);--cw:min(58vw,300px,36svh)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -84,9 +84,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .glass .sign{font:clamp(36px,8vw,48px)/1.1 "Pinyon Script",cursive;text-align:right;margin:18px 0 0}
 
 /* finale */
-.finale{text-align:center;padding-bottom:clamp(56px,10vw,100px)}
+.finale{text-align:center;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:clamp(40px,8vh,80px);padding-bottom:clamp(40px,7vh,80px)}
+.finale>.rv{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.vid{position:absolute;inset:0;margin:0 auto;max-width:640px;pointer-events:none;-webkit-mask-image:radial-gradient(farthest-side at 50% 50%,#000 58%,transparent);mask-image:radial-gradient(farthest-side at 50% 50%,#000 58%,transparent)}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,2,10,.55),rgba(20,2,10,.05) 30%,rgba(20,2,10,.1) 60%,rgba(20,2,10,.6))}
+.finale .script,.finale .sub,#msg{text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .finale .script{font-size:clamp(44px,11vw,76px);line-height:1.05;margin:0}
-.finale .sub{color:var(--mute);margin:6px 0 26px}
+.finale .sub{color:var(--ink);margin:6px 0 0}
 #hold{position:relative;width:190px;height:190px;margin:0 auto;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hold svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
 #hold .ring circle{fill:none;stroke-width:3}
@@ -174,14 +179,15 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 34px;op
   </section>
 
   <section class="band finale">
+    <div class="vid" aria-hidden="true"><video id="vid" src="lantern.mp4" poster="photos/lantern-poster.jpg" muted loop playsinline preload="metadata"></video></div>
     <div class="rv">
-      <p class="script gold">Hold my heart</p>
-      <p class="sub">Press and hold, my love.</p>
-      <button id="hold" aria-label="Press and hold the heart">
+      <div><p class="script gold">Hold my heart</p>
+      <p class="sub">Press and hold, my love.</p></div>
+      <div><button id="hold" aria-label="Press and hold the heart">
         <svg class="ring" viewBox="0 0 190 190"><circle cx="95" cy="95" r="90" stroke="rgba(255,214,196,.15)"/><circle id="arc" cx="95" cy="95" r="90" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5"/></svg>
         <span class="heartwrap"><svg class="heart beat" viewBox="0 0 100 92"><use href="#hrt"/></svg></span>
       </button>
-      <p id="msg" aria-live="polite"></p>
+      <p id="msg" aria-live="polite"></p></div>
     </div>
   </section>
 </main>
@@ -192,6 +198,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 34px;op
 <script>
 {
 const P=[
+ ["boat","Afloat, together","Just you, me and a sea of lily pads.","42% 50%"],
  ["sunset","Sunsets & sand","The sky put on a show, but I was only looking at you."],
  ["pool","Roses by the pool","Sunshine, roses and your smile. A perfect day."],
  ["glow","All dressed up","That pose, that smile. My whole heart."],
@@ -200,8 +207,7 @@ const P=[
  ["elephant","Our gentle giant","Your happiest laugh, and a very patient friend."],
  ["balloons","Gold balloons","Candles, cake and the two of us."],
  ["festive","Marigolds & lights","Glowing brighter than every light in the room."],
- ["dinner","Dinner under the stars","Mango, coconuts and the best company."],
- ["lasers","Lights & lasers","My favourite person in any crowd."]
+ ["dinner","Dinner under the stars","Mango, coconuts and the best company."]
 ];
 const M=["I love you in every universe."];
 const $=s=>document.querySelector(s);
@@ -230,7 +236,7 @@ $('#open').addEventListener('click',e=>{burst(...mid(e.currentTarget),90);if(son
 
 /* cover-flow */
 const flow=$('#flow'),cap=$('#cap'),dots=$('#dots');
-flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><span class="glow"></span><span class="face"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>3?'loading="lazy"':''}><i class="dim"></i></span><img class="refl" src="photos/${p[0]}.jpg" alt="" decoding="async" ${i>3?'loading="lazy"':''}></button></div>`).join('');
+flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><span class="glow"></span><span class="face"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>3?'loading="lazy"':''} ${p[3]?`style="object-position:${p[3]}"`:''}><i class="dim"></i></span><img class="refl" ${p[3]?`style="object-position:${p[3]}"`:''} src="photos/${p[0]}.jpg" alt="" decoding="async" ${i>3?'loading="lazy"':''}></button></div>`).join('');
 dots.innerHTML=P.map(()=>'<i></i>').join('');
 const cards=[...flow.querySelectorAll('.c')],els=cards.map(c=>({ph:c.querySelector('.ph'),glow:c.querySelector('.glow'),dim:c.querySelector('.dim'),z:0}));let cur=-1,raf=0,ctr=[],cw=1,half=0;
 function measure(){cw=cards[0].offsetWidth*.88;half=flow.clientWidth/2;ctr=cards.map(c=>c.offsetLeft+c.offsetWidth/2)}
@@ -263,6 +269,9 @@ const stop=()=>{pressing=false;hold.classList.remove('pressing')};
 hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
 hold.addEventListener('contextmenu',e=>e.preventDefault());
 hold.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}});
+
+/* lantern video: muted, plays only while on screen */
+const vid=$('#vid');const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!rm)vid.play().catch(()=>{});else vid.pause()}),{threshold:.05});vio.observe(vid);
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
