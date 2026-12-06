@@ -4,242 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Happy Anniversary, Sagarika</title>
-<meta name="theme-color" content="#0d1c17">
+<meta name="theme-color" content="#2a0510">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, quiet, a love letter from Mani to Sagarika.
-   IDEA: a keepsake album of pressed photographs, opened by breaking a wax seal.
-   PICTURE: a hand-held fan of polaroids of the two of them, tap to shuffle.
-   COLOUR and TYPE: deep jungle green night, ivory paper, rose accent; Cormorant + Jost + Pinyon Script.
-   LAYOUT: one column, full-bleed bands; hero, film strip, reasons, letter, finale. */
-:root{color-scheme:dark;--bg:#0d1c17;--bg2:#12271f;--paper:#f6efe4;--ink:#f3ece0;--mute:#b9b2a4;--rose:#e9a3a9;--gold:#d8c29c;--line:rgba(216,194,156,.28)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* VOICE: romantic, intimate, a husband's anniversary gift.
+   IDEA: a jewellery box of glossy red lacquer: open the heart, find your photos under glass.
+   PICTURE: a 3D cover-flow of their photos with mirror reflections and a light sheen that moves as you swipe.
+   COLOUR and TYPE: deep crimson night, lacquer red, champagne gold gloss; Cormorant + Pinyon Script + Jost.
+   LAYOUT: three compact screens: photos, letter, hold-my-heart finale. */
+:root{color-scheme:dark;--ink:#fbf1ea;--mute:#e0bdb6;--red:#e0142f;--gold:#f2cf9b;--line:rgba(255,214,196,.22);--cw:min(58vw,300px,36svh)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;background:#12020a;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100svh}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 70% at 50% 0%,#6a0c1f 0%,#33060f 42%,#14020a 100%)}
+.bokeh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,120,130,.32),transparent 65%);animation:float 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes float{to{transform:translate3d(var(--x),var(--y),0)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.gold{background:linear-gradient(100deg,#b8783c 0%,#f6dcae 28%,#fff8ec 42%,#f2cf9b 55%,#a8692f 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-140% 0}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
-#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.5;background:radial-gradient(ellipse at 50% -10%,rgba(233,163,169,.13),transparent 60%),radial-gradient(ellipse at 50% 110%,rgba(216,194,156,.1),transparent 55%)}
+
+/* glossy heart */
+.heart{display:block;filter:drop-shadow(0 18px 28px rgba(120,0,20,.55))}
+.beat{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.98)}36%{transform:scale(1.05)}}
 
 /* gate */
-#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#1a3a2e,var(--bg) 70%);transition:opacity 1.1s ease,visibility 1.1s}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#5a0a1b,#14020a 72%);transition:opacity .9s ease,visibility .9s}
 #gate.gone{opacity:0;visibility:hidden}
-#gate p{margin:0;color:var(--mute);letter-spacing:.04em}
-#gate .to{font-size:clamp(44px,12vw,72px);color:var(--paper);line-height:1;margin:6px 0 34px}
-.seal{width:132px;height:132px;border-radius:50%;border:0;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c4646d,#8e2f3a 60%,#6b1f2a);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.35),inset 0 4px 10px rgba(255,255,255,.18);color:#f7dcd8;font-size:46px;animation:pulse 2.4s ease-in-out infinite}
-.seal span{font-family:"Pinyon Script",cursive;transform:translateY(4px)}
-.hint{margin-top:22px!important;font-size:14px}
-@keyframes pulse{50%{transform:scale(1.06)}}
+#gate p{margin:0;color:var(--mute);font-size:15px;letter-spacing:.03em}
+#gate .to{font-size:clamp(52px,14vw,84px);line-height:1.1;margin:4px 0 26px}
+#open{width:150px;margin:0 auto;display:block;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+#gate.gone #open{transform:scale(2.4)}
+#gate .hint{margin-top:18px}
 
-/* hero */
-.band{padding:clamp(56px,9vw,120px) max(6vw,20px);position:relative;z-index:6}
-.wrap{max-width:1100px;margin:0 auto}
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:clamp(40px,7vh,80px)}
-.hero .script{font-size:clamp(50px,13vw,108px);line-height:1;color:var(--rose);margin:0}
-.hero h1{font:500 clamp(30px,6vw,52px)/1.08 "Cormorant Garamond",serif;margin:6px 0 10px;text-wrap:balance;color:var(--paper)}
-.hero .sub{color:var(--mute);margin:0 auto;max-width:34ch}
-.stack{position:relative;width:min(300px,72vw);aspect-ratio:3/3.9;margin:44px auto 8px;border:0;background:none;padding:0;perspective:900px}
-.pol{position:absolute;inset:0;background:var(--paper);padding:10px 10px 46px;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
-.pol img{width:100%;height:100%;object-fit:cover;border-radius:1px}
-.pol figcaption{position:absolute;left:0;right:0;bottom:8px;font:28px/1 "Pinyon Script",cursive;color:#5b3a3d}
-.tap{font-size:14px;color:var(--mute);margin:18px 0 0}
-.scroll-cue{margin-top:28px;font-size:13px;color:var(--gold);letter-spacing:.06em}
-.scroll-cue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* film */
-.sec{text-align:center}
-.sec h2{font:500 clamp(30px,5vw,46px)/1.08 "Cormorant Garamond",serif;margin:0 0 8px;text-wrap:balance;color:var(--paper)}
-.lede{color:var(--mute);margin:0 auto 40px;max-width:46ch}
-.film{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(6vw,20px) 40px;margin:0 calc(-1*max(6vw,20px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.film::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(300px,74vw);scroll-snap-align:center;background:var(--paper);color:#2a2522;padding:12px 12px 18px;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:left;border:0;transform:rotate(var(--r));transition:transform .4s}
-.card:hover{transform:rotate(0) translateY(-4px)}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:1px;background:#ddd}
-.card h3{font:600 22px/1.15 "Cormorant Garamond",serif;margin:14px 4px 2px}
-.card p{margin:0 4px;font-size:15px;line-height:1.45;color:#5d5650}
-.ctrl{display:flex;gap:12px;justify-content:center}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px}
-.ctrl button:hover{background:rgba(255,255,255,.06)}
-
-/* reasons */
-.reasons{background:var(--bg2);border-block:1px solid var(--line)}
-.note{max-width:520px;min-height:230px;margin:0 auto;border:0;width:100%;display:grid;place-items:center;padding:36px 30px;background:var(--paper);color:#3b2a2b;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
-.note::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-2deg);background:rgba(233,163,169,.55)}
-.note q{font:italic 500 clamp(24px,4.6vw,32px)/1.25 "Cormorant Garamond",serif;quotes:none;transition:opacity .35s,transform .35s}
-.note q.out{opacity:0;transform:translateY(8px)}
-.note small{position:absolute;bottom:12px;right:16px;font-size:13px;color:#8a7a76}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
-.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s}
-.dots i.on{background:var(--rose)}
+/* hero / photos */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(18px,4vh,56px) 0 14px}
+.hero .script{font-size:clamp(46px,12vw,92px);line-height:1;margin:0}
+.hero h1{font:600 clamp(40px,10vw,76px)/1 "Cormorant Garamond",serif;margin:2px 0 8px;letter-spacing:.01em}
+.hero .sub{margin:0 auto;padding:0 24px;max-width:36ch;color:var(--mute);font-size:16px}
+.flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:22px calc(50% - var(--cw)/2) 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:calc(var(--cw)*1.33 + 22px + var(--cw)*.34)}
+.flow::-webkit-scrollbar{display:none}
+.c{flex:0 0 var(--cw);scroll-snap-align:center;margin:0 calc(var(--cw)*-.06);position:relative}
+.ph{display:block;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;will-change:transform;transform:perspective(900px);box-shadow:0 0 0 1px rgba(255,220,205,.28) inset;-webkit-box-reflect:below 8px linear-gradient(transparent 62%,rgba(255,255,255,.28))}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;background:#3a0812}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(0deg,rgba(20,0,6,.35),transparent 30%);pointer-events:none}
+.ph::after{content:"";position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 47%,rgba(255,255,255,.06) 53%,transparent 62%);transform:translateX(calc(var(--d,0)*-38%));pointer-events:none}
+.ph .dim{position:absolute;inset:0;z-index:3;background:#14020a;opacity:calc(var(--a,0)*.55);pointer-events:none}
+.cap{min-height:66px;padding:0 24px;transition:opacity .35s,transform .35s}
+.cap.out{opacity:0;transform:translateY(6px)}
+.cap h2{font:600 26px/1.15 "Cormorant Garamond",serif;margin:0}
+.cap p{margin:2px auto 0;color:var(--mute);font-size:15px;max-width:34ch}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.25);font-size:18px}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,214,196,.3);transition:width .3s,background .3s}
+.dots i.on{width:18px;background:var(--gold)}
 
 /* letter */
-.letter{max-width:640px;margin:0 auto;text-align:left}
-.letter .script{font-size:clamp(40px,8vw,58px);color:var(--rose);margin:0 0 10px;line-height:1.1}
-.letter p{font:400 clamp(19px,2.6vw,22px)/1.6 "Cormorant Garamond",serif;color:var(--ink);margin:0 0 18px}
-.letter .sign{font:clamp(38px,7vw,52px)/1 "Pinyon Script",cursive;color:var(--gold);margin-top:26px;text-align:right}
+.band{padding:clamp(48px,8vw,96px) 20px;position:relative}
+.glass{max-width:580px;margin:0 auto;padding:clamp(28px,6vw,48px);border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 38%,rgba(224,20,47,.16));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 80px -30px rgba(0,0,0,.85)}
+.glass::before{content:"";position:absolute;top:-50%;left:-80%;width:60%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(18deg) translateX(0);pointer-events:none}
+.glass.in::before{animation:sweep 2.4s .4s ease-out forwards}
+@keyframes sweep{to{transform:rotate(18deg) translateX(560%)}}
+.glass p.script{font:clamp(42px,9vw,56px)/1.1 "Pinyon Script",cursive;margin:0 0 12px}
+.glass p{font:500 clamp(19px,2.6vw,21px)/1.6 "Cormorant Garamond",serif;margin:0 0 16px}
+.glass .sign{font:clamp(36px,8vw,48px)/1.1 "Pinyon Script",cursive;text-align:right;margin:18px 0 0}
 
 /* finale */
-.finale{text-align:center;padding-bottom:clamp(80px,12vw,140px)}
-.finale .script{font-size:clamp(46px,11vw,88px);color:var(--paper);line-height:1.05;margin:0 0 6px}
-.big{margin-top:30px;min-height:54px;padding:0 30px;border-radius:40px;border:1px solid var(--rose);background:rgba(233,163,169,.12);font-size:16px;letter-spacing:.02em;transition:background .3s}
-.big:hover{background:rgba(233,163,169,.24)}
-#wish{min-height:1.6em;margin:22px 0 0;font:italic 500 clamp(22px,4vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--rose)}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px;position:relative;z-index:6}
+.finale{text-align:center;padding-bottom:clamp(56px,10vw,100px)}
+.finale .script{font-size:clamp(44px,11vw,76px);line-height:1.05;margin:0}
+.finale .sub{color:var(--mute);margin:6px 0 26px}
+#hold{position:relative;width:190px;height:190px;margin:0 auto;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hold svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#hold .ring circle{fill:none;stroke-width:3}
+#hold .heartwrap{width:118px;transition:transform .25s ease}
+#hold.pressing .heartwrap{transform:scale(1.12)}
+#hold.pressing .heart{animation-duration:.55s}
+#msg{min-height:3.2em;margin:14px auto 0;max-width:24ch;font:italic 500 clamp(24px,5vw,30px)/1.3 "Cormorant Garamond",serif;transition:opacity .4s,transform .4s}
+#msg.out{opacity:0;transform:translateY(8px)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 34px;opacity:.75}
 
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(5,12,10,.92);padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#lb{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(14,1,6,.94);padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #lb.on{opacity:1;visibility:visible}
-#lb img{max-height:78svh;max-width:min(92vw,700px);border:8px solid var(--paper);border-bottom-width:8px;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#lb p{margin:16px 0 0;text-align:center;font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--paper)}
-#lb button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:22px}
+#lb img{max-height:80svh;max-width:min(92vw,680px);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 70px rgba(0,0,0,.7)}
+#lbx{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);font-size:24px;line-height:1}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(min-width:900px){:root{--cw:300px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
-<canvas id="petals" aria-hidden="true"></canvas>
-<div class="grain"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="hb" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ff5a6a"/><stop offset=".45" stop-color="#e0142f"/><stop offset="1" stop-color="#6e0414"/></radialGradient>
+    <radialGradient id="hs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a95" stop-opacity=".55"/><stop offset=".4" stop-color="#ff8a95" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3dc"/><stop offset=".5" stop-color="#f2cf9b"/><stop offset="1" stop-color="#b8783c"/></linearGradient>
+    <symbol id="hrt" viewBox="0 0 100 92">
+      <path d="M50 90C22 70 2 52 2 29 2 13 14 2 28 2c10 0 17 5 22 13C55 7 62 2 72 2c14 0 26 11 26 27 0 23-20 41-48 61z" fill="url(#hb)"/>
+      <path d="M50 90C22 70 2 52 2 29 2 13 14 2 28 2c10 0 17 5 22 13C55 7 62 2 72 2c14 0 26 11 26 27 0 23-20 41-48 61z" fill="url(#hr)"/>
+      <ellipse cx="28" cy="22" rx="15" ry="9" transform="rotate(-28 28 22)" fill="url(#hs)"/>
+      <ellipse cx="74" cy="17" rx="6" ry="3.4" transform="rotate(20 74 17)" fill="url(#hs)" opacity=".7"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="bg"></div>
+<div class="bokeh" aria-hidden="true">
+  <i style="width:260px;height:260px;left:-60px;top:12%;--x:60px;--y:40px"></i>
+  <i style="width:180px;height:180px;right:-40px;top:38%;--x:-50px;--y:-60px;animation-duration:22s"></i>
+  <i style="width:320px;height:320px;left:30%;top:70%;--x:-40px;--y:-50px;animation-duration:26s"></i>
+  <i style="width:140px;height:140px;left:60%;top:4%;--x:-30px;--y:50px;animation-duration:20s"></i>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-<div id="gate" role="dialog" aria-label="Open your anniversary letter">
+<div id="gate" role="dialog" aria-label="Open your anniversary surprise">
   <div>
     <p>A little something for</p>
-    <div class="to script">Sagarika</div>
-    <button class="seal" id="seal" aria-label="Break the seal and open"><span>M</span></button>
-    <p class="hint">Tap the seal to open</p>
+    <div class="to script gold">Sagarika</div>
+    <button id="open" aria-label="Open"><svg class="heart beat" viewBox="0 0 100 92"><use href="#hrt"/></svg></button>
+    <p class="hint">Tap the heart</p>
   </div>
 </div>
 
 <main>
-  <section class="band hero">
-    <div>
-      <p class="script">Happy Anniversary</p>
-      <h1>1 year, 6 months as husband and wife</h1>
-      <p class="sub">From school sweethearts to husband and wife. Every year with you has been my favourite, and being married to you is the best of them all.</p>
-      <button class="stack" id="stack" aria-label="Shuffle our photos"></button>
-      <p class="tap">Tap the photos to shuffle our memories</p>
-      <div class="scroll-cue">Scroll down<i></i></div>
-    </div>
-  </section>
-
-
-  <section class="band sec">
-    <div class="wrap">
-      <h2 class="rv">Our little film</h2>
-      <p class="lede rv">A few of my favourite frames of us. Swipe through, and tap any to see it bigger.</p>
-      <div class="film" id="film"></div>
-      <div class="ctrl"><button id="prev" aria-label="Previous photo">&#8592;</button><button id="next" aria-label="Next photo">&#8594;</button></div>
-    </div>
-  </section>
-
-  <section class="band sec reasons">
-    <div class="wrap">
-      <h2 class="rv">Things I love about you</h2>
-      <p class="lede rv">Tap the note. There is always another one.</p>
-      <button class="note rv" id="note" aria-live="polite"><q id="reason"></q><small id="count"></small></button>
-      <div class="dots" id="dots"></div>
-    </div>
+  <section class="hero">
+    <p class="script gold">Happy Anniversary</p>
+    <h1>Sagarika</h1>
+    <p class="sub">1 year and 6 months of being yours. I would choose you all over again.</p>
+    <div class="flow" id="flow" tabindex="0" aria-label="Our photos, swipe to browse"></div>
+    <div class="cap" id="cap" aria-live="polite"><h2></h2><p></p></div>
+    <div class="nav"><button id="prev" aria-label="Previous photo">&#8592;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next photo">&#8594;</button></div>
   </section>
 
   <section class="band">
-    <div class="letter rv">
-      <p class="script">My dearest Sagarika,</p>
-      <p>I have loved you since our school days, long before either of us knew what forever meant. On 6 June 2025 I finally got to promise it to you, and I have spent every day since finding out how lucky I am that you said yes.</p>
-      <p>From jungle cafés to rivers, from elephants to sunsets on the sand, from quiet dinners to festive nights full of marigolds, every place became home the moment you were standing next to me.</p>
-      <p>You are my calm and my chaos, my best friend and my favourite person in any room. Thank you for your laugh, your patience, your warmth and the way you hold my hand like it is the most natural thing in the world.</p>
-      <p>Here is to the next chapter, and to every one after it. I love you more than all these photos could ever show.</p>
-      <p class="sign">Forever yours, Mani</p>
+    <div class="glass rv">
+      <p class="script gold">My love,</p>
+      <p>On 6 June 2025 you became my wife, and every day since has quietly become my favourite one.</p>
+      <p>You are the first face I look for in a crowded room and the last thought I have at night. Your laugh is my favourite sound, and your hand in mine is my favourite place to be.</p>
+      <p>Thank you for every sunset, every slow dinner, every late night and every lazy morning. Thank you for choosing me, again and again.</p>
+      <p>Here is to a lifetime more of us. I love you, endlessly.</p>
+      <p class="sign gold">Forever yours, Mani</p>
     </div>
   </section>
 
   <section class="band finale">
     <div class="rv">
-      <p class="script">Here’s to forever</p>
-      <p class="sub" style="color:var(--mute);margin:0">School sweethearts then, husband and wife now, and yours always.</p>
-      <button class="big" id="magic">Make a wish together</button>
-      <p id="wish"></p>
+      <p class="script gold">Hold my heart</p>
+      <p class="sub">Press and hold, my love.</p>
+      <button id="hold" aria-label="Press and hold the heart">
+        <svg class="ring" viewBox="0 0 190 190"><circle cx="95" cy="95" r="90" stroke="rgba(255,214,196,.15)"/><circle id="arc" cx="95" cy="95" r="90" stroke="url(#rg)" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5"/></svg>
+        <span class="heartwrap"><svg class="heart beat" viewBox="0 0 100 92"><use href="#hrt"/></svg></span>
+      </button>
+      <p id="msg" aria-live="polite"></p>
     </div>
   </section>
 </main>
-<footer>Made with love, for my wife · by Mani</footer>
+<footer>Happy anniversary · with all my love, Mani</footer>
 
-<div id="lb" role="dialog" aria-label="Photo"><button id="lbx" aria-label="Close">&times;</button><figure style="margin:0"><img id="lbi" alt=""><p id="lbp"></p></figure></div>
+<div id="lb" role="dialog" aria-label="Photo"><button id="lbx" aria-label="Close">&times;</button><img id="lbi" alt=""></div>
 
 <script>
 {
 const P=[
  ["sunset","Sunsets & sand","The sky put on a show, but I was only looking at you."],
- ["pool","Roses by the pool","Sunshine, roses and your smile. Perfect day."],
- ["glow","All dressed up","That pose. That smile. My whole heart."],
- ["cafe","The jungle café","Leaves on the walls, a flower in your hair."],
+ ["pool","Roses by the pool","Sunshine, roses and your smile. A perfect day."],
+ ["glow","All dressed up","That pose, that smile. My whole heart."],
+ ["cafe","The jungle café","Painted leaves, and a flower in your hair."],
  ["river","By the river","Holding on to each other, the way we always do."],
  ["elephant","Our gentle giant","Your happiest laugh, and a very patient friend."],
- ["balloons","Gold balloons night","Candles, cake and the two of us."],
- ["festive","Marigolds & lights","You, in festive green, glowing brighter than the lights."],
+ ["balloons","Gold balloons","Candles, cake and the two of us."],
+ ["festive","Marigolds & lights","Glowing brighter than every light in the room."],
  ["dinner","Dinner under the stars","Mango, coconuts and the best company."],
  ["lasers","Lights & lasers","My favourite person in any crowd."]
 ];
-const R=["The way you laugh with your whole face.","How you make every new place feel like home.","Your hand finding mine without looking.","How beautiful you look without even trying.","Your kindness, to everyone, every day.","That you were my school crush, and now you are my wife.","How you make ordinary days feel like holidays.","That I get to grow old with you."];
+const M=["I love you. Today, and every day after.","Happy anniversary, my love. You are my forever.","Still falling for you, every single day.","Hold on as long as you like. I’m never letting go."];
 const $=s=>document.querySelector(s);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* petals */
-const cv=$('#petals'),cx=cv.getContext('2d');let pet=[],burst=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),run=false;
+/* burst of hearts, canvas runs only while particles live */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],W=0,H=0,on=false;const dpr=Math.min(devicePixelRatio||1,2);
 const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
-const mk=(y)=>({x:Math.random()*W,y:y??-20,s:6+Math.random()*8,vy:.4+Math.random()*.8,vx:-.3+Math.random()*.6,a:Math.random()*6,va:-.02+Math.random()*.04,c:Math.random()<.7?'233,163,169':'246,239,228',o:.35+Math.random()*.45});
-function petal(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=`rgba(${p.c},${p.o})`;cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2);cx.fill();cx.restore()}
-function heart(b){cx.save();cx.translate(b.x,b.y);cx.scale(b.s,b.s);cx.globalAlpha=Math.max(b.l,0);cx.fillStyle=b.c;cx.beginPath();cx.moveTo(0,3);cx.bezierCurveTo(-6,-3,-3,-8,0,-4);cx.bezierCurveTo(3,-8,6,-3,0,3);cx.fill();cx.restore()}
-function loop(){cx.clearRect(0,0,W,H);
- for(const p of pet){p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/40)*.3;p.a+=p.va;if(p.y>H+20)Object.assign(p,mk());petal(p)}
- burst=burst.filter(b=>b.l>0);for(const b of burst){b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.l-=.012;heart(b)}
- requestAnimationFrame(loop)}
-function startPetals(){if(rm||run)return;run=true;const n=W<600?18:32;for(let i=0;i<n;i++)pet.push(mk(Math.random()*H));loop()}
-function hearts(x,y,n=60){if(rm)return;if(!run){run=true;loop()}for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6;burst.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:1.4+Math.random()*2.2,l:1,c:['#e9a3a9','#f6efe4','#d8c29c','#c4646d'][i%4]})}}
+function hp(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(p.s,p.s);cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,3);cx.bezierCurveTo(-6,-3,-3,-8,0,-4);cx.bezierCurveTo(3,-8,6,-3,0,3);cx.fill();cx.restore()}
+function tick(){cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.99;p.r+=p.vr;p.l-=.011;hp(p)}if(parts.length)requestAnimationFrame(tick);else{on=false;cx.clearRect(0,0,W,H)}}
+function burst(x,y,n=70){if(rm)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3.5,s:1.3+Math.random()*2.4,r:Math.random()*.6-.3,vr:(Math.random()-.5)*.06,l:1,c:['#ff3b55','#e0142f','#f2cf9b','#ffd9df','#b30d26'][i%5]})}if(!on){on=true;requestAnimationFrame(tick)}}
+const mid=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 
 /* gate */
-$('#seal').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top+r.height/2,70);$('#gate').classList.add('gone');document.body.classList.remove('locked');startPetals();setTimeout(()=>$('#gate').remove(),1200)});
+$('#open').addEventListener('click',e=>{burst(...mid(e.currentTarget),90);$('#gate').classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>$('#gate').remove(),950)});
 
-/* stack */
-const st=$('#stack');let order=P.map((_,i)=>i);
-const src=k=>`photos/${k}.jpg`;
-function drawStack(){st.innerHTML=order.slice(0,4).reverse().map((i,j,a)=>{const d=a.length-1-j;const rot=[0,-7,6,-3][d];const dx=[0,-14,14,-6][d];return `<figure class="pol" style="transform:translate(${dx}px,${d*4}px) rotate(${rot}deg);z-index:${10-d}"><img src="${src(P[i][0])}" alt="${P[i][1]}" ${d?'loading="lazy"':''}><figcaption>${P[i][1]}</figcaption></figure>`}).join('')}
-drawStack();
-st.addEventListener('click',()=>{const top=st.lastElementChild;if(top&&!rm){top.style.transform='translate(120%,-10%) rotate(18deg)';top.style.opacity='0';setTimeout(()=>{order.push(order.shift());drawStack()},420)}else{order.push(order.shift());drawStack()}});
-
-/* film */
-const film=$('#film');
-film.innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" style="--r:${[-2,1.5,-1,2,-1.5][i%5]}deg"><img src="${src(p[0])}" alt="${p[1]}" loading="lazy"><h3>${p[1]}</h3><p>${p[2]}</p></button>`).join('');
-const step=d=>{const c=film.querySelector('.card');film.scrollBy({left:d*(c.offsetWidth+22),behavior:rm?'auto':'smooth'})};
-$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-film.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+/* cover-flow */
+const flow=$('#flow'),cap=$('#cap'),dots=$('#dots');
+flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>2?'loading="lazy"':''}><span class="dim"></span></button></div>`).join('');
+dots.innerHTML=P.map(()=>'<i></i>').join('');
+const cards=[...flow.querySelectorAll('.c')],phs=cards.map(c=>c.firstElementChild);let cur=-1,raf=0;
+function layout(){raf=0;const cw=cards[0].offsetWidth*.88,mid=flow.scrollLeft+flow.clientWidth/2;let best=0,bd=1e9;
+ cards.forEach((c,i)=>{const d=Math.max(-2,Math.min(2,(c.offsetLeft+c.offsetWidth/2-mid)/cw)),a=Math.abs(d);
+  const ph=phs[i];ph.style.transform=`perspective(900px) translateZ(${-a*90}px) rotateY(${-d*34}deg) scale(${1-a*.06})`;ph.style.setProperty('--d',d.toFixed(3));ph.style.setProperty('--a',Math.min(a,1).toFixed(3));c.style.zIndex=20-Math.round(a*5);if(a<bd){bd=a;best=i}});
+ if(best!==cur)setCur(best)}
+function setCur(i){const first=cur<0;cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));const go=()=>{cap.querySelector('h2').textContent=P[i][1];cap.querySelector('p').textContent=P[i][2];cap.classList.remove('out')};if(first||rm)go();else{cap.classList.add('out');clearTimeout(setCur.t);setCur.t=setTimeout(go,200)}}
+flow.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(layout)},{passive:true});
+addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(layout)});
+const goTo=i=>{i=Math.max(0,Math.min(P.length-1,i));const c=cards[i];flow.scrollTo({left:c.offsetLeft+c.offsetWidth/2-flow.clientWidth/2,behavior:rm?'auto':'smooth'})};
+$('#prev').onclick=()=>goTo(cur-1);$('#next').onclick=()=>goTo(cur+1);
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1)}});
 const lb=$('#lb');
-film.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=P[c.dataset.i];$('#lbi').src=src(p[0]);$('#lbi').alt=p[1];$('#lbp').textContent=p[1];lb.classList.add('on')});
-const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+flow.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;const i=+b.dataset.i;if(i!==cur){goTo(i);return}$('#lbi').src=`photos/${P[i][0]}.jpg`;$('#lbi').alt=P[i][1];lb.classList.add('on')});
+const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target!==$('#lbi'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+layout();
 
-/* reasons */
-let ri=0;const q=$('#reason'),dots=$('#dots');dots.innerHTML=R.map(()=>'<i></i>').join('');
-function showR(){q.textContent=R[ri];$('#count').textContent=`${ri+1} of ${R.length}`;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===ri))}
-showR();
-$('#note').addEventListener('click',()=>{q.classList.add('out');setTimeout(()=>{ri=(ri+1)%R.length;showR();q.classList.remove('out')},rm?0:300)});
+/* hold my heart */
+const hold=$('#hold'),arc=$('#arc'),msg=$('#msg'),L=565.5;let prog=0,pressing=false,last=0,hr=0,mi=0;
+function frame(t){const dt=last?Math.min(t-last,50):16;last=t;prog+=pressing?dt/1100:-dt/500;prog=Math.max(0,Math.min(1,prog));arc.style.strokeDashoffset=L*(1-prog);
+ if(prog>=1){pressing=false;hold.classList.remove('pressing');done();prog=0;arc.style.strokeDashoffset=L;hr=0;last=0;return}
+ if(pressing||prog>0)hr=requestAnimationFrame(frame);else{hr=0;last=0}}
+function done(){burst(...mid(hold),110);msg.classList.add('out');setTimeout(()=>{msg.textContent=M[mi++%M.length];msg.classList.remove('out')},rm?0:250)}
+const start=e=>{e.preventDefault();if(rm){done();return}pressing=true;hold.classList.add('pressing');if(!hr)hr=requestAnimationFrame(frame)};
+const stop=()=>{pressing=false;hold.classList.remove('pressing')};
+hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+hold.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}});
 
-/* finale */
-const W2=["Wish made. Mine already came true: it’s you.","Another wish: a lifetime more of this.","And one more: more sunsets, more laughs, more us.","You can keep wishing, my love. I’ll keep making them come true."];let wi=0;
-$('#magic').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top,90);$('#wish').textContent=W2[wi%W2.length];wi++});
-
-/* anniversary-day line, from the wedding day 6 June 2025, local date */
-{const w=new Date(2025,5,6),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-let m=(t.getFullYear()-w.getFullYear())*12+t.getMonth()-w.getMonth();if(t.getDate()<w.getDate())m--;
-if(t.getDate()===6&&m>0&&m%6===0){const s=document.querySelector('.hero .sub');const y=Math.floor(m/12),r=m%12;s.textContent=`Today it is exactly ${y?y+(y>1?' years':' year'):''}${y&&r?', ':''}${r?r+' months':''} since I married the girl I fell for in school.`}}
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 </script>
