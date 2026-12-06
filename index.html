@@ -26,12 +26,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,120,130,.32),transparent 65%);animation:float 18s ease-in-out infinite alternate;will-change:transform}
 @keyframes float{to{transform:translate3d(var(--x),var(--y),0)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-.gold{background:linear-gradient(100deg,#b8783c 0%,#f6dcae 28%,#fff8ec 42%,#f2cf9b 55%,#a8692f 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
-@keyframes shine{from{background-position:120% 0}to{background-position:-140% 0}}
+.gold{background:linear-gradient(100deg,#b8783c 0%,#f6dcae 28%,#fff8ec 42%,#f2cf9b 55%,#a8692f 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;background-position:45% 0;animation:shine 3.2s ease-out .3s 1 both}
+@keyframes shine{from{background-position:120% 0}to{background-position:45% 0}}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
 
 /* glossy heart */
-.heart{display:block;filter:drop-shadow(0 18px 28px rgba(120,0,20,.55))}
+.heart{display:block;will-change:transform}
+#open,.heartwrap{position:relative}
+#open::before,.heartwrap::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(224,20,47,.45),transparent 65%);pointer-events:none}
 .beat{animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.98)}36%{transform:scale(1.05)}}
 
@@ -48,15 +50,18 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(18px,4vh,56px) 0 14px}
 .hero .script{font-size:clamp(46px,12vw,92px);line-height:1;margin:0}
 .hero h1{font:600 clamp(40px,10vw,76px)/1 "Cormorant Garamond",serif;margin:2px 0 8px;letter-spacing:.01em}
-.hero .sub{margin:0 auto;padding:0 24px;max-width:36ch;color:var(--mute);font-size:16px}
+.hero .sub{margin:0 auto;padding:0 24px;max-width:36ch;text-wrap:balance;color:var(--mute);font-size:16px}
 .flow{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:22px calc(50% - var(--cw)/2) 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:calc(var(--cw)*1.33 + 22px + var(--cw)*.34)}
 .flow::-webkit-scrollbar{display:none}
 .c{flex:0 0 var(--cw);scroll-snap-align:center;margin:0 calc(var(--cw)*-.06);position:relative}
-.ph{display:block;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;will-change:transform;transform:perspective(900px);box-shadow:0 0 0 1px rgba(255,220,205,.28) inset;-webkit-box-reflect:below 8px linear-gradient(transparent 62%,rgba(255,255,255,.28))}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;background:#3a0812}
-.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(0deg,rgba(20,0,6,.35),transparent 30%);pointer-events:none}
-.ph::after{content:"";position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 47%,rgba(255,255,255,.06) 53%,transparent 62%);transform:translateX(calc(var(--d,0)*-38%));pointer-events:none}
-.ph .dim{position:absolute;inset:0;z-index:3;background:#14020a;opacity:calc(var(--a,0)*.55);pointer-events:none}
+.ph{display:block;width:100%;position:relative;will-change:transform;transform:perspective(900px);transform-origin:50% 38%;backface-visibility:hidden}
+.face{display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;transform:translateZ(0)}
+.face img,.refl{width:100%;object-fit:cover;display:block;background:#3a0812}
+.face img{height:100%}
+.face::before{content:"";position:absolute;inset:0;z-index:1;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,220,205,.28);background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 28%),linear-gradient(0deg,rgba(20,0,6,.35),transparent 30%);pointer-events:none}
+.sh{position:absolute;inset:-20% -60%;z-index:2;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.38) 47%,rgba(255,255,255,.06) 53%,transparent 62%);will-change:transform;pointer-events:none}
+.dim{position:absolute;inset:0;z-index:3;background:#14020a;opacity:0;will-change:opacity;pointer-events:none}
+.refl{aspect-ratio:3/4;border-radius:20px;margin-top:8px;transform:scaleY(-1);opacity:.32;-webkit-mask-image:linear-gradient(to top,#000,transparent 40%);mask-image:linear-gradient(to top,#000,transparent 40%);pointer-events:none}
 .cap{min-height:66px;padding:0 24px;transition:opacity .35s,transform .35s}
 .cap.out{opacity:0;transform:translateY(6px)}
 .cap h2{font:600 26px/1.15 "Cormorant Garamond",serif;margin:0}
@@ -84,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #hold{position:relative;width:190px;height:190px;margin:0 auto;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #hold svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
 #hold .ring circle{fill:none;stroke-width:3}
-#hold .heartwrap{width:118px;transition:transform .25s ease}
+#hold .heartwrap{display:block;width:118px;transition:transform .25s ease}
 #hold.pressing .heartwrap{transform:scale(1.12)}
 #hold.pressing .heart{animation-duration:.55s}
 #msg{min-height:3.2em;margin:14px auto 0;max-width:24ch;font:italic 500 clamp(24px,5vw,30px)/1.3 "Cormorant Garamond",serif;transition:opacity .4s,transform .4s}
@@ -140,7 +145,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 34px;op
   <section class="hero">
     <p class="script gold">Happy Anniversary</p>
     <h1>Sagarika</h1>
-    <p class="sub">1 year and 6 months of being yours. I would choose you all over again.</p>
+    <p class="sub">Celebrating 1 year, 6 months of our happy marriage</p>
     <div class="flow" id="flow" tabindex="0" aria-label="Our photos, swipe to browse"></div>
     <div class="cap" id="cap" aria-live="polite"><h2></h2><p></p></div>
     <div class="nav"><button id="prev" aria-label="Previous photo">&#8592;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next photo">&#8594;</button></div>
@@ -151,7 +156,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 34px;op
       <p class="script gold">My love,</p>
       <p>On 6 June 2025 you became my wife, and every day since has quietly become my favourite one.</p>
       <p>You are the first face I look for in a crowded room and the last thought I have at night. Your laugh is my favourite sound, and your hand in mine is my favourite place to be.</p>
-      <p>Thank you for every sunset, every slow dinner, every late night and every lazy morning. Thank you for choosing me, again and again.</p>
+      <p>Thank you for every sunset, every slow dinner, every late night and every lazy morning. Thank you for everything.</p>
       <p>Here is to a lifetime more of us. I love you, endlessly.</p>
       <p class="sign gold">Forever yours, Mani</p>
     </div>
@@ -204,23 +209,27 @@ $('#open').addEventListener('click',e=>{burst(...mid(e.currentTarget),90);$('#ga
 
 /* cover-flow */
 const flow=$('#flow'),cap=$('#cap'),dots=$('#dots');
-flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>2?'loading="lazy"':''}><span class="dim"></span></button></div>`).join('');
+flow.innerHTML=P.map((p,i)=>`<div class="c"><button class="ph" data-i="${i}" aria-label="${p[1]}"><span class="face"><img src="photos/${p[0]}.jpg" alt="${p[1]}" decoding="async" ${i>3?'loading="lazy"':''}><i class="sh"></i><i class="dim"></i></span><img class="refl" src="photos/${p[0]}.jpg" alt="" decoding="async" ${i>3?'loading="lazy"':''}></button></div>`).join('');
 dots.innerHTML=P.map(()=>'<i></i>').join('');
-const cards=[...flow.querySelectorAll('.c')],phs=cards.map(c=>c.firstElementChild);let cur=-1,raf=0;
-function layout(){raf=0;const cw=cards[0].offsetWidth*.88,mid=flow.scrollLeft+flow.clientWidth/2;let best=0,bd=1e9;
- cards.forEach((c,i)=>{const d=Math.max(-2,Math.min(2,(c.offsetLeft+c.offsetWidth/2-mid)/cw)),a=Math.abs(d);
-  const ph=phs[i];ph.style.transform=`perspective(900px) translateZ(${-a*90}px) rotateY(${-d*34}deg) scale(${1-a*.06})`;ph.style.setProperty('--d',d.toFixed(3));ph.style.setProperty('--a',Math.min(a,1).toFixed(3));c.style.zIndex=20-Math.round(a*5);if(a<bd){bd=a;best=i}});
+const cards=[...flow.querySelectorAll('.c')],els=cards.map(c=>({ph:c.querySelector('.ph'),sh:c.querySelector('.sh'),dim:c.querySelector('.dim'),z:0}));let cur=-1,raf=0,ctr=[],cw=1,half=0;
+function measure(){cw=cards[0].offsetWidth*.88;half=flow.clientWidth/2;ctr=cards.map(c=>c.offsetLeft+c.offsetWidth/2)}
+function layout(){raf=0;const mid=flow.scrollLeft+half;let best=0,bd=1e9;
+ for(let i=0;i<cards.length;i++){const d=Math.max(-2,Math.min(2,(ctr[i]-mid)/cw)),a=Math.abs(d),e=els[i];
+  e.ph.style.transform=`perspective(900px) translate3d(0,0,${(-a*90).toFixed(1)}px) rotateY(${(-d*34).toFixed(2)}deg) scale(${(1-a*.06).toFixed(4)})`;
+  e.sh.style.transform=`translate3d(${(-d*38).toFixed(2)}%,0,0)`;e.dim.style.opacity=(Math.min(a,1)*.55).toFixed(3);
+  const z=20-Math.round(a*5);if(z!==e.z){e.z=z;cards[i].style.zIndex=z}if(a<bd){bd=a;best=i}}
  if(best!==cur)setCur(best)}
 function setCur(i){const first=cur<0;cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));const go=()=>{cap.querySelector('h2').textContent=P[i][1];cap.querySelector('p').textContent=P[i][2];cap.classList.remove('out')};if(first||rm)go();else{cap.classList.add('out');clearTimeout(setCur.t);setCur.t=setTimeout(go,200)}}
 flow.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(layout)},{passive:true});
-addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(layout)});
-const goTo=i=>{i=Math.max(0,Math.min(P.length-1,i));const c=cards[i];flow.scrollTo({left:c.offsetLeft+c.offsetWidth/2-flow.clientWidth/2,behavior:rm?'auto':'smooth'})};
+addEventListener('resize',()=>{measure();if(!raf)raf=requestAnimationFrame(layout)});
+const goTo=i=>{i=Math.max(0,Math.min(P.length-1,i));flow.scrollTo({left:ctr[i]-half,behavior:rm?'auto':'smooth'})};
 $('#prev').onclick=()=>goTo(cur-1);$('#next').onclick=()=>goTo(cur+1);
 flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goTo(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur-1)}});
 const lb=$('#lb');
 flow.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;const i=+b.dataset.i;if(i!==cur){goTo(i);return}$('#lbi').src=`photos/${P[i][0]}.jpg`;$('#lbi').alt=P[i][1];lb.classList.add('on')});
 const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target!==$('#lbi'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-layout();
+measure();layout();
+addEventListener('load',()=>{measure();layout()});
 
 /* hold my heart */
 const hold=$('#hold'),arc=$('#arc'),msg=$('#msg'),L=565.5;let prog=0,pressing=false,last=0,hr=0,mi=0;
