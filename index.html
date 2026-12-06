@@ -11,9 +11,9 @@
 <style>
 /* VOICE: tender, quiet, a love letter from Mani to Sagarika.
    IDEA: a keepsake album of pressed photographs, opened by breaking a wax seal.
-   PICTURE: a hand-held fan of polaroids from their year and a half, tap to shuffle.
+   PICTURE: a hand-held fan of polaroids of the two of them, tap to shuffle.
    COLOUR and TYPE: deep jungle green night, ivory paper, rose accent; Cormorant + Jost + Pinyon Script.
-   LAYOUT: one column, full-bleed bands; hero, numbers, film strip, reasons, letter, finale. */
+   LAYOUT: one column, full-bleed bands; hero, film strip, reasons, letter, finale. */
 :root{color-scheme:dark;--bg:#0d1c17;--bg2:#12271f;--paper:#f6efe4;--ink:#f3ece0;--mute:#b9b2a4;--rose:#e9a3a9;--gold:#d8c29c;--line:rgba(216,194,156,.28)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -53,17 +53,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scroll-cue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* numbers */
-.nums{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
-.nums h2,.sec h2{font:500 clamp(30px,5vw,46px)/1.08 "Cormorant Garamond",serif;margin:0 0 8px;text-wrap:balance;color:var(--paper)}
-.lede{color:var(--mute);margin:0 auto 40px;max-width:46ch}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.n b{display:block;font:500 clamp(40px,8vw,72px)/1 "Cormorant Garamond",serif;color:var(--rose);font-variant-numeric:lining-nums}
-.n span{font-size:14px;color:var(--mute)}
-@media(max-width:600px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
-
 /* film */
 .sec{text-align:center}
+.sec h2{font:500 clamp(30px,5vw,46px)/1.08 "Cormorant Garamond",serif;margin:0 0 8px;text-wrap:balance;color:var(--paper)}
+.lede{color:var(--mute);margin:0 auto 40px;max-width:46ch}
 .film{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(6vw,20px) 40px;margin:0 calc(-1*max(6vw,20px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .film::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(300px,74vw);scroll-snap-align:center;background:var(--paper);color:#2a2522;padding:12px 12px 18px;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:left;border:0;transform:rotate(var(--r));transition:transform .4s}
@@ -129,31 +122,19 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px;po
   <section class="band hero">
     <div>
       <p class="script">Happy Anniversary</p>
-      <h1>A year and a half of us, my love</h1>
-      <p class="sub">Eighteen months of being your husband, and every single one of them my favourite.</p>
+      <h1>1 year, 6 months as husband and wife</h1>
+      <p class="sub">From school sweethearts to husband and wife. Every year with you has been my favourite, and being married to you is the best of them all.</p>
       <button class="stack" id="stack" aria-label="Shuffle our photos"></button>
       <p class="tap">Tap the photos to shuffle our memories</p>
       <div class="scroll-cue">Scroll down<i></i></div>
     </div>
   </section>
 
-  <section class="band nums">
-    <div class="wrap">
-      <h2 class="rv">Our story so far, in numbers</h2>
-      <p class="lede rv">Since we said “I do” on 6 June 2025, counted to this very day.</p>
-      <div class="grid4 rv">
-        <div class="n"><b data-k="y">0</b><span>years married</span></div>
-        <div class="n"><b data-k="m">0</b><span>months of us</span></div>
-        <div class="n"><b data-k="w">0</b><span>weeks together</span></div>
-        <div class="n"><b data-k="d">0</b><span>days and counting</span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="band sec">
     <div class="wrap">
       <h2 class="rv">Our little film</h2>
-      <p class="lede rv">Ten frames of a year and a half. Swipe through, and tap any to see it bigger.</p>
+      <p class="lede rv">A few of my favourite frames of us. Swipe through, and tap any to see it bigger.</p>
       <div class="film" id="film"></div>
       <div class="ctrl"><button id="prev" aria-label="Previous photo">&#8592;</button><button id="next" aria-label="Next photo">&#8594;</button></div>
     </div>
@@ -171,7 +152,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px;po
   <section class="band">
     <div class="letter rv">
       <p class="script">My dearest Sagarika,</p>
-      <p>A year and a half ago I promised you forever, and I have spent every day since finding out how lucky I am that you said yes.</p>
+      <p>I have loved you since our school days, long before either of us knew what forever meant. On 6 June 2025 I finally got to promise it to you, and I have spent every day since finding out how lucky I am that you said yes.</p>
       <p>From jungle cafés to rivers, from elephants to sunsets on the sand, from quiet dinners to festive nights full of marigolds, every place became home the moment you were standing next to me.</p>
       <p>You are my calm and my chaos, my best friend and my favourite person in any room. Thank you for your laugh, your patience, your warmth and the way you hold my hand like it is the most natural thing in the world.</p>
       <p>Here is to the next chapter, and to every one after it. I love you more than all these photos could ever show.</p>
@@ -182,7 +163,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px;po
   <section class="band finale">
     <div class="rv">
       <p class="script">Here’s to forever</p>
-      <p class="sub" style="color:var(--mute);margin:0">Happy 1.5 years, Mrs. Mine.</p>
+      <p class="sub" style="color:var(--mute);margin:0">School sweethearts then, husband and wife now, and yours always.</p>
       <button class="big" id="magic">Make a wish together</button>
       <p id="wish"></p>
     </div>
@@ -206,7 +187,7 @@ const P=[
  ["dinner","Dinner under the stars","Mango, coconuts and the best company."],
  ["lasers","Lights & lasers","My favourite person in any crowd."]
 ];
-const R=["The way you laugh with your whole face.","How you make every new place feel like home.","Your hand finding mine without looking.","How beautiful you look without even trying.","Your kindness, to everyone, every day.","That you are my best friend and my wife.","How you make ordinary days feel like holidays.","That I get to grow old with you."];
+const R=["The way you laugh with your whole face.","How you make every new place feel like home.","Your hand finding mine without looking.","How beautiful you look without even trying.","Your kindness, to everyone, every day.","That you were my school crush, and now you are my wife.","How you make ordinary days feel like holidays.","That I get to grow old with you."];
 const $=s=>document.querySelector(s);
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -253,15 +234,12 @@ $('#note').addEventListener('click',()=>{q.classList.add('out');setTimeout(()=>{
 const W2=["Wish made. Mine already came true: it’s you.","Another wish: a lifetime more of this.","And one more: more sunsets, more laughs, more us.","You can keep wishing, my love. I’ll keep making them come true."];let wi=0;
 $('#magic').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top,90);$('#wish').textContent=W2[wi%W2.length];wi++});
 
-/* live numbers from the wedding day, 6 June 2025, using the local date */
+/* anniversary-day line, from the wedding day 6 June 2025, local date */
 {const w=new Date(2025,5,6),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
 let m=(t.getFullYear()-w.getFullYear())*12+t.getMonth()-w.getMonth();if(t.getDate()<w.getDate())m--;
-const d=Math.round((t-w)/864e5),v={y:Math.floor(m/6)/2,m,w:Math.floor(d/7),d};
-document.querySelectorAll('[data-k]').forEach(b=>b.dataset.to=v[b.dataset.k]);
-if(t.getDate()===6&&m>0&&m%6===0){const s=document.querySelector('.hero .sub');s.textContent=`Today it is exactly ${m} months since I married you, and every single one of them has been my favourite.`}}
-/* reveal + count up */
-const count=b=>{const to=+b.dataset.to,dec=to%1?1:0,t0=performance.now(),dur=rm?0:1600;const f=t=>{const k=Math.min((t-t0)/(dur||1),1),e=1-Math.pow(1-k,3);b.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}),{threshold:.2});
+if(t.getDate()===6&&m>0&&m%6===0){const s=document.querySelector('.hero .sub');const y=Math.floor(m/12),r=m%12;s.textContent=`Today it is exactly ${y?y+(y>1?' years':' year'):''}${y&&r?', ':''}${r?r+' months':''} since I married the girl I fell for in school.`}}
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 </script>
