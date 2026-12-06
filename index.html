@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Anniversary, Sagarika</title>
+<meta name="theme-color" content="#0d1c17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a love letter from Mani to Sagarika.
+   IDEA: a keepsake album of pressed photographs, opened by breaking a wax seal.
+   PICTURE: a hand-held fan of polaroids from their year and a half, tap to shuffle.
+   COLOUR and TYPE: deep jungle green night, ivory paper, rose accent; Cormorant + Jost + Pinyon Script.
+   LAYOUT: one column, full-bleed bands; hero, numbers, film strip, reasons, letter, finale. */
+:root{color-scheme:dark;--bg:#0d1c17;--bg2:#12271f;--paper:#f6efe4;--ink:#f3ece0;--mute:#b9b2a4;--rose:#e9a3a9;--gold:#d8c29c;--line:rgba(216,194,156,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.5;background:radial-gradient(ellipse at 50% -10%,rgba(233,163,169,.13),transparent 60%),radial-gradient(ellipse at 50% 110%,rgba(216,194,156,.1),transparent 55%)}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#1a3a2e,var(--bg) 70%);transition:opacity 1.1s ease,visibility 1.1s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate p{margin:0;color:var(--mute);letter-spacing:.04em}
+#gate .to{font-size:clamp(44px,12vw,72px);color:var(--paper);line-height:1;margin:6px 0 34px}
+.seal{width:132px;height:132px;border-radius:50%;border:0;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c4646d,#8e2f3a 60%,#6b1f2a);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.35),inset 0 4px 10px rgba(255,255,255,.18);color:#f7dcd8;font-size:46px;animation:pulse 2.4s ease-in-out infinite}
+.seal span{font-family:"Pinyon Script",cursive;transform:translateY(4px)}
+.hint{margin-top:22px!important;font-size:14px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* hero */
+.band{padding:clamp(56px,9vw,120px) max(6vw,20px);position:relative;z-index:6}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:clamp(40px,7vh,80px)}
+.hero .script{font-size:clamp(50px,13vw,108px);line-height:1;color:var(--rose);margin:0}
+.hero h1{font:500 clamp(30px,6vw,52px)/1.08 "Cormorant Garamond",serif;margin:6px 0 10px;text-wrap:balance;color:var(--paper)}
+.hero .sub{color:var(--mute);margin:0 auto;max-width:34ch}
+.stack{position:relative;width:min(300px,72vw);aspect-ratio:3/3.9;margin:44px auto 8px;border:0;background:none;padding:0;perspective:900px}
+.pol{position:absolute;inset:0;background:var(--paper);padding:10px 10px 46px;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.pol img{width:100%;height:100%;object-fit:cover;border-radius:1px}
+.pol figcaption{position:absolute;left:0;right:0;bottom:8px;font:28px/1 "Pinyon Script",cursive;color:#5b3a3d}
+.tap{font-size:14px;color:var(--mute);margin:18px 0 0}
+.scroll-cue{margin-top:28px;font-size:13px;color:var(--gold);letter-spacing:.06em}
+.scroll-cue i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* numbers */
+.nums{background:var(--bg2);border-block:1px solid var(--line);text-align:center}
+.nums h2,.sec h2{font:500 clamp(30px,5vw,46px)/1.08 "Cormorant Garamond",serif;margin:0 0 8px;text-wrap:balance;color:var(--paper)}
+.lede{color:var(--mute);margin:0 auto 40px;max-width:46ch}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.n b{display:block;font:500 clamp(40px,8vw,72px)/1 "Cormorant Garamond",serif;color:var(--rose);font-variant-numeric:lining-nums}
+.n span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+
+/* film */
+.sec{text-align:center}
+.film{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(6vw,20px) 40px;margin:0 calc(-1*max(6vw,20px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.film::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(300px,74vw);scroll-snap-align:center;background:var(--paper);color:#2a2522;padding:12px 12px 18px;border-radius:3px;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:left;border:0;transform:rotate(var(--r));transition:transform .4s}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:1px;background:#ddd}
+.card h3{font:600 22px/1.15 "Cormorant Garamond",serif;margin:14px 4px 2px}
+.card p{margin:0 4px;font-size:15px;line-height:1.45;color:#5d5650}
+.ctrl{display:flex;gap:12px;justify-content:center}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px}
+.ctrl button:hover{background:rgba(255,255,255,.06)}
+
+/* reasons */
+.reasons{background:var(--bg2);border-block:1px solid var(--line)}
+.note{max-width:520px;min-height:230px;margin:0 auto;border:0;width:100%;display:grid;place-items:center;padding:36px 30px;background:var(--paper);color:#3b2a2b;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-2deg);background:rgba(233,163,169,.55)}
+.note q{font:italic 500 clamp(24px,4.6vw,32px)/1.25 "Cormorant Garamond",serif;quotes:none;transition:opacity .35s,transform .35s}
+.note q.out{opacity:0;transform:translateY(8px)}
+.note small{position:absolute;bottom:12px;right:16px;font-size:13px;color:#8a7a76}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--rose)}
+
+/* letter */
+.letter{max-width:640px;margin:0 auto;text-align:left}
+.letter .script{font-size:clamp(40px,8vw,58px);color:var(--rose);margin:0 0 10px;line-height:1.1}
+.letter p{font:400 clamp(19px,2.6vw,22px)/1.6 "Cormorant Garamond",serif;color:var(--ink);margin:0 0 18px}
+.letter .sign{font:clamp(38px,7vw,52px)/1 "Pinyon Script",cursive;color:var(--gold);margin-top:26px;text-align:right}
+
+/* finale */
+.finale{text-align:center;padding-bottom:clamp(80px,12vw,140px)}
+.finale .script{font-size:clamp(46px,11vw,88px);color:var(--paper);line-height:1.05;margin:0 0 6px}
+.big{margin-top:30px;min-height:54px;padding:0 30px;border-radius:40px;border:1px solid var(--rose);background:rgba(233,163,169,.12);font-size:16px;letter-spacing:.02em;transition:background .3s}
+.big:hover{background:rgba(233,163,169,.24)}
+#wish{min-height:1.6em;margin:22px 0 0;font:italic 500 clamp(22px,4vw,28px)/1.3 "Cormorant Garamond",serif;color:var(--rose)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px;position:relative;z-index:6}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(5,12,10,.92);padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-height:78svh;max-width:min(92vw,700px);border:8px solid var(--paper);border-bottom-width:8px;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lb p{margin:16px 0 0;text-align:center;font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--paper)}
+#lb button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:22px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="grain"></div>
+
+<div id="gate" role="dialog" aria-label="Open your anniversary letter">
+  <div>
+    <p>A little something for</p>
+    <div class="to script">Sagarika</div>
+    <button class="seal" id="seal" aria-label="Break the seal and open"><span>M</span></button>
+    <p class="hint">Tap the seal to open</p>
+  </div>
+</div>
+
+<main>
+  <section class="band hero">
+    <div>
+      <p class="script">Happy Anniversary</p>
+      <h1>A year and a half of us, my love</h1>
+      <p class="sub">Eighteen months of being your husband, and every single one of them my favourite.</p>
+      <button class="stack" id="stack" aria-label="Shuffle our photos"></button>
+      <p class="tap">Tap the photos to shuffle our memories</p>
+      <div class="scroll-cue">Scroll down<i></i></div>
+    </div>
+  </section>
+
+  <section class="band nums">
+    <div class="wrap">
+      <h2 class="rv">Our story so far, in numbers</h2>
+      <p class="lede rv">Since we said “I do” on 6 June 2025, counted to this very day.</p>
+      <div class="grid4 rv">
+        <div class="n"><b data-k="y">0</b><span>years married</span></div>
+        <div class="n"><b data-k="m">0</b><span>months of us</span></div>
+        <div class="n"><b data-k="w">0</b><span>weeks together</span></div>
+        <div class="n"><b data-k="d">0</b><span>days and counting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="wrap">
+      <h2 class="rv">Our little film</h2>
+      <p class="lede rv">Ten frames of a year and a half. Swipe through, and tap any to see it bigger.</p>
+      <div class="film" id="film"></div>
+      <div class="ctrl"><button id="prev" aria-label="Previous photo">&#8592;</button><button id="next" aria-label="Next photo">&#8594;</button></div>
+    </div>
+  </section>
+
+  <section class="band sec reasons">
+    <div class="wrap">
+      <h2 class="rv">Things I love about you</h2>
+      <p class="lede rv">Tap the note. There is always another one.</p>
+      <button class="note rv" id="note" aria-live="polite"><q id="reason"></q><small id="count"></small></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="letter rv">
+      <p class="script">My dearest Sagarika,</p>
+      <p>A year and a half ago I promised you forever, and I have spent every day since finding out how lucky I am that you said yes.</p>
+      <p>From jungle cafés to rivers, from elephants to sunsets on the sand, from quiet dinners to festive nights full of marigolds, every place became home the moment you were standing next to me.</p>
+      <p>You are my calm and my chaos, my best friend and my favourite person in any room. Thank you for your laugh, your patience, your warmth and the way you hold my hand like it is the most natural thing in the world.</p>
+      <p>Here is to the next chapter, and to every one after it. I love you more than all these photos could ever show.</p>
+      <p class="sign">Forever yours, Mani</p>
+    </div>
+  </section>
+
+  <section class="band finale">
+    <div class="rv">
+      <p class="script">Here’s to forever</p>
+      <p class="sub" style="color:var(--mute);margin:0">Happy 1.5 years, Mrs. Mine.</p>
+      <button class="big" id="magic">Make a wish together</button>
+      <p id="wish"></p>
+    </div>
+  </section>
+</main>
+<footer>Made with love, for my wife · by Mani</footer>
+
+<div id="lb" role="dialog" aria-label="Photo"><button id="lbx" aria-label="Close">&times;</button><figure style="margin:0"><img id="lbi" alt=""><p id="lbp"></p></figure></div>
+
+<script>
+{
+const P=[
+ ["sunset","Sunsets & sand","The sky put on a show, but I was only looking at you."],
+ ["pool","Roses by the pool","Sunshine, roses and your smile. Perfect day."],
+ ["glow","All dressed up","That pose. That smile. My whole heart."],
+ ["cafe","The jungle café","Leaves on the walls, a flower in your hair."],
+ ["river","By the river","Holding on to each other, the way we always do."],
+ ["elephant","Our gentle giant","Your happiest laugh, and a very patient friend."],
+ ["balloons","Gold balloons night","Candles, cake and the two of us."],
+ ["festive","Marigolds & lights","You, in festive green, glowing brighter than the lights."],
+ ["dinner","Dinner under the stars","Mango, coconuts and the best company."],
+ ["lasers","Lights & lasers","My favourite person in any crowd."]
+];
+const R=["The way you laugh with your whole face.","How you make every new place feel like home.","Your hand finding mine without looking.","How beautiful you look without even trying.","Your kindness, to everyone, every day.","That you are my best friend and my wife.","How you make ordinary days feel like holidays.","That I get to grow old with you."];
+const $=s=>document.querySelector(s);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* petals */
+const cv=$('#petals'),cx=cv.getContext('2d');let pet=[],burst=[],W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),run=false;
+const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
+const mk=(y)=>({x:Math.random()*W,y:y??-20,s:6+Math.random()*8,vy:.4+Math.random()*.8,vx:-.3+Math.random()*.6,a:Math.random()*6,va:-.02+Math.random()*.04,c:Math.random()<.7?'233,163,169':'246,239,228',o:.35+Math.random()*.45});
+function petal(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=`rgba(${p.c},${p.o})`;cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2);cx.fill();cx.restore()}
+function heart(b){cx.save();cx.translate(b.x,b.y);cx.scale(b.s,b.s);cx.globalAlpha=Math.max(b.l,0);cx.fillStyle=b.c;cx.beginPath();cx.moveTo(0,3);cx.bezierCurveTo(-6,-3,-3,-8,0,-4);cx.bezierCurveTo(3,-8,6,-3,0,3);cx.fill();cx.restore()}
+function loop(){cx.clearRect(0,0,W,H);
+ for(const p of pet){p.y+=p.vy;p.x+=p.vx+Math.sin(p.y/40)*.3;p.a+=p.va;if(p.y>H+20)Object.assign(p,mk());petal(p)}
+ burst=burst.filter(b=>b.l>0);for(const b of burst){b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.l-=.012;heart(b)}
+ requestAnimationFrame(loop)}
+function startPetals(){if(rm||run)return;run=true;const n=W<600?18:32;for(let i=0;i<n;i++)pet.push(mk(Math.random()*H));loop()}
+function hearts(x,y,n=60){if(rm)return;if(!run){run=true;loop()}for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6;burst.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:1.4+Math.random()*2.2,l:1,c:['#e9a3a9','#f6efe4','#d8c29c','#c4646d'][i%4]})}}
+
+/* gate */
+$('#seal').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top+r.height/2,70);$('#gate').classList.add('gone');document.body.classList.remove('locked');startPetals();setTimeout(()=>$('#gate').remove(),1200)});
+
+/* stack */
+const st=$('#stack');let order=P.map((_,i)=>i);
+const src=k=>`photos/${k}.jpg`;
+function drawStack(){st.innerHTML=order.slice(0,4).reverse().map((i,j,a)=>{const d=a.length-1-j;const rot=[0,-7,6,-3][d];const dx=[0,-14,14,-6][d];return `<figure class="pol" style="transform:translate(${dx}px,${d*4}px) rotate(${rot}deg);z-index:${10-d}"><img src="${src(P[i][0])}" alt="${P[i][1]}" ${d?'loading="lazy"':''}><figcaption>${P[i][1]}</figcaption></figure>`}).join('')}
+drawStack();
+st.addEventListener('click',()=>{const top=st.lastElementChild;if(top&&!rm){top.style.transform='translate(120%,-10%) rotate(18deg)';top.style.opacity='0';setTimeout(()=>{order.push(order.shift());drawStack()},420)}else{order.push(order.shift());drawStack()}});
+
+/* film */
+const film=$('#film');
+film.innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" style="--r:${[-2,1.5,-1,2,-1.5][i%5]}deg"><img src="${src(p[0])}" alt="${p[1]}" loading="lazy"><h3>${p[1]}</h3><p>${p[2]}</p></button>`).join('');
+const step=d=>{const c=film.querySelector('.card');film.scrollBy({left:d*(c.offsetWidth+22),behavior:rm?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+film.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const lb=$('#lb');
+film.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=P[c.dataset.i];$('#lbi').src=src(p[0]);$('#lbi').alt=p[1];$('#lbp').textContent=p[1];lb.classList.add('on')});
+const close=()=>lb.classList.remove('on');$('#lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* reasons */
+let ri=0;const q=$('#reason'),dots=$('#dots');dots.innerHTML=R.map(()=>'<i></i>').join('');
+function showR(){q.textContent=R[ri];$('#count').textContent=`${ri+1} of ${R.length}`;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===ri))}
+showR();
+$('#note').addEventListener('click',()=>{q.classList.add('out');setTimeout(()=>{ri=(ri+1)%R.length;showR();q.classList.remove('out')},rm?0:300)});
+
+/* finale */
+const W2=["Wish made. Mine already came true: it’s you.","Another wish: a lifetime more of this.","And one more: more sunsets, more laughs, more us.","You can keep wishing, my love. I’ll keep making them come true."];let wi=0;
+$('#magic').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top,90);$('#wish').textContent=W2[wi%W2.length];wi++});
+
+/* live numbers from the wedding day, 6 June 2025, using the local date */
+{const w=new Date(2025,5,6),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+let m=(t.getFullYear()-w.getFullYear())*12+t.getMonth()-w.getMonth();if(t.getDate()<w.getDate())m--;
+const d=Math.round((t-w)/864e5),v={y:Math.floor(m/6)/2,m,w:Math.floor(d/7),d};
+document.querySelectorAll('[data-k]').forEach(b=>b.dataset.to=v[b.dataset.k]);
+if(t.getDate()===6&&m>0&&m%6===0){const s=document.querySelector('.hero .sub');s.textContent=`Today it is exactly ${m} months since I married you, and every single one of them has been my favourite.`}}
+/* reveal + count up */
+const count=b=>{const to=+b.dataset.to,dec=to%1?1:0,t0=performance.now(),dur=rm?0:1600;const f=t=>{const k=Math.min((t-t0)/(dur||1),1),e=1-Math.pow(1-k,3);b.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
